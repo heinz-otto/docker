@@ -14,6 +14,10 @@ services:
       PHP_UPLOAD_MAX_FILESIZE: 32M
       PHP_POST_MAX_SIZE: 32M
       PHP_TIMEZONE: Europe/Berlin
+      # Optional: PHP-Sessions direkt in Memcached speichern
+      # PHP_SESSION_SAVE_HANDLER: memcached
+      # PHP_SESSION_SAVE_PATH: "memcached:11211"
+
     volumes:
       - ./smf-files:/var/www/html
       - ./config/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
