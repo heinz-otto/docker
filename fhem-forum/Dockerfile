@@ -5,7 +5,7 @@ FROM php:${PHP_VERSION}-apache
 
 LABEL org.opencontainers.image.title="SMF Forum PHP-Apache Image"
 LABEL org.opencontainers.image.description="PHP-Apache Image optimiert für Simple Machines Forum (SMF) mit Memcached"
-LABEL org.opencontainers.image.source="https://github.com"
+LABEL org.opencontainers.image.source="https://github.com/heinz-otto/docker/fhem-forum"
 
 # Standardwerte für PHP (anpassbar über compose.yaml)
 ENV PHP_MEMORY_LIMIT=256M \
