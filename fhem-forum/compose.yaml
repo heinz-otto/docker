@@ -1,7 +1,7 @@
 services:
   web:
     build:
-      context: https://github.com/heinz-otto/docker/fhem-forum
+      context: . # Dockerfile (wget) https://raw.githubusercontent.com/heinz-otto/docker/main/fhem-forum/Dockerfile
       args:
         PHP_VERSION: "8.3"
     container_name: smf-web
