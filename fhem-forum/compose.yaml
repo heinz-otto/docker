@@ -9,6 +9,7 @@ services:
     ports:
       - "8080:80"
     environment:
+      TZ: "${PHP_TIMEZONE:-Europe/Berlin}"
       PHP_MEMORY_LIMIT: 256M
       PHP_UPLOAD_MAX_FILESIZE: 32M
       PHP_POST_MAX_SIZE: 32M
@@ -27,6 +28,7 @@ services:
     container_name: smf-db
     restart: unless-stopped
     environment:
+      TZ: "${PHP_TIMEZONE:-Europe/Berlin}"
       MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
       MARIADB_DATABASE: "${DB_NAME:-smf}"
       MARIADB_USER: "${DB_USER:-smf_user}"
