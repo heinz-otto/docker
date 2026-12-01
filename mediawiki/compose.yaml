@@ -41,7 +41,9 @@ services:
 # $wgMainCacheType = CACHE_MEMCACHED;
 # $wgMemCachedServers = [ "host.docker.internal:11211" ];
   memcached:
-    image: memcached
+    image: memcached:alpine
+    restart: unless-stopped
+    command: memcached -m 64
     ports:
     # expose the TCP service to the host
     - "11211:11211"
