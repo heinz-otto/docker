@@ -25,7 +25,7 @@ services:
       # the mediawiki service
       # - ./LocalSettings.php:/var/www/html/LocalSettings.php
   database: # <- This key defines the name of the database during setup
-    image: mariadb:10.6
+    image: mariadb:10.11
     container_name: mediawiki-db
     restart: unless-stopped
     environment:
