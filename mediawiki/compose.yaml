@@ -20,6 +20,7 @@ services:
       - database
     volumes:
       - images:/var/www/html/images
+      - ./config/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
       # $wgUseFileCache = true;
       # $wgFileCacheDirectory = "/var/cache/wiki"; # Verzeichnis für die gecachten HTML-Dateien
       # $wgShowIPinHeader = false;           # Wichtig: Verhindert, dass die IP im Header steht (sonst greift der Cache nicht!)
