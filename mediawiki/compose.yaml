@@ -7,7 +7,7 @@ services:
 #    image: mediawiki:1.43.6
 #    image: mediawiki:1.39.13
     build:
-      context: https://raw.githubusercontent.com/heinz-otto/docker/main/fhem-forum/Dockerfile
+      context: https://raw.githubusercontent.com/heinz-otto/docker/main/mediawiki/Dockerfile
       args:
         MEDIAWIKI_VERSION: "1.43.6"
     container_name: mediawiki-web
