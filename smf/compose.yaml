@@ -7,7 +7,7 @@ services:
     container_name: smf-web
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8082:80"
     environment:
       TZ: "${PHP_TIMEZONE:-Europe/Berlin}"
       PHP_MEMORY_LIMIT: 256M
