@@ -38,7 +38,7 @@ services:
       MARIADB_USER: "${DB_USER:-smf_user}"
       MARIADB_PASSWORD: "${DB_PASSWORD}"
     volumes:
-      - ./db-data:/var/lib/mysql
+      - db:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -50,3 +50,5 @@ services:
     container_name: smf-memcached
     restart: unless-stopped
     command: memcached -m 64
+volumes:
+  db:
