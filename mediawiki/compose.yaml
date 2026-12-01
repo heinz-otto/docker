@@ -20,6 +20,10 @@ services:
       - database
     volumes:
       - images:/var/www/html/images
+      # $wgUseFileCache = true;
+      # $wgFileCacheDirectory = "/var/cache/wiki"; # Verzeichnis für die gecachten HTML-Dateien
+      # $wgShowIPinHeader = false;           # Wichtig: Verhindert, dass die IP im Header steht (sonst greift der Cache nicht!)
+      - wiki_cache:/var/cache/wiki
       # After initial setup, download LocalSettings.php to the same directory as
       # this yaml and uncomment the following line and use compose to restart
       # the mediawiki service
@@ -47,4 +51,5 @@ services:
 
 volumes:
   images:
+  wiki_cache:
   db:
