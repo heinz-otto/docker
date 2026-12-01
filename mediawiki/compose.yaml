@@ -39,14 +39,11 @@ services:
 
 # LocalSettings.php siehe https://www.mediawiki.org/wiki/MediaWiki-Docker/Configuration_recipes/Memcached
 # $wgMainCacheType = CACHE_MEMCACHED;
-# $wgMemCachedServers = [ "host.docker.internal:11211" ];
+# $wgMemCachedServers = [ "memcached:11211" ];
   memcached:
     image: memcached:alpine
     restart: unless-stopped
     command: memcached -m 64
-    ports:
-    # expose the TCP service to the host
-    - "11211:11211"
 
 volumes:
   images:
