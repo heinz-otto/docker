@@ -1,9 +1,9 @@
 # MediaWiki with MariaDB
 #
-# Access via "http://localhost:8080"
+# Access via "http://localhost:8081"
 services:
   mediawiki:
-# wenn zusätzliche Tools gebraucht werden, über dockerfile (build: . ) gehen
+# wenn zusätzliche Tools gebraucht werden mit build und Dockerfile arbeiten
 #    image: mediawiki:1.43.6
 #    image: mediawiki:1.39.13
     build:
@@ -15,7 +15,7 @@ services:
       TZ: "${PHP_TIMEZONE:-Europe/Berlin}"
     restart: always
     ports:
-      - 8080:80
+      - 8081:80
     links:
       - database
     volumes:
