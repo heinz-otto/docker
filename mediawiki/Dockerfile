@@ -1,23 +1,18 @@
-ARG MEDIAWIKI_VERSION=1.39.13
+ARG MEDIAWIKI_VERSION=1.43.0
 FROM mediawiki:${MEDIAWIKI_VERSION}
 
 LABEL org.opencontainers.image.title="Mediawiki Image angepasst"
-LABEL org.opencontainers.image.description="Mediawiki Image mit der Erweiterung pygments"
-LABEL org.opencontainers.image.source="https://github.com/heinz-otto/docker"
+LABEL org.opencontainers.image.description="Mediawiki Image mit Pygments und CrawlerProtection"
+LABEL org.opencontainers.image.source="https://github.com"
 
-# Pygments installieren (für SyntaxHighlight)
+# Pygments (für SyntaxHighlight) installieren und CrawlerProtection-Tarball direkt entpacken
 RUN apt-get update && \
-    apt-get install -y python3-pygments && \
+    apt-get install -y --no-install-recommends python3-pygments && \
+    mkdir -p /var/www/html/extensions/CrawlerProtection && \
+    curl -fsSL https://github.com/mywikis/CrawlerProtection/tarball/master | tar -xz --strip-components=1 -C /var/www/html/extensions/CrawlerProtection && \
+    chown -R www-data:www-data /var/www/html/extensions/CrawlerProtection && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
-    
+
 # Apache Module rewrite und remoteip aktivieren
 RUN a2enmod rewrite remoteip
-
-# Git installieren (falls im Base-Image nicht vorhanden), Extension klonen und aufräumen
-RUN apt-get update && apt-get install -y --no-install-recommends git \
-    && git clone --depth 1 https://wikimedia.org /var/www/html/extensions/CrawlerProtection \
-    && rm -rf /var/www/html/extensions/CrawlerProtection/.git \
-    && chown -R www-data:www-data /var/www/html/extensions/CrawlerProtection \
-    && apt-get purge -y --auto-remove git \
-    && rm -rf /var/lib/apt/lists/*
