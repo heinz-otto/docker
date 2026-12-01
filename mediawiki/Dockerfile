@@ -11,4 +11,6 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
     
-# fehlt da noch was?
+# Apache Module rewrite und remoteip aktivieren
+RUN a2enmod rewrite remoteip
+
