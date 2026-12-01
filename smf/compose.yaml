@@ -28,7 +28,7 @@ services:
         condition: service_started
 
   db:
-    image: mariadb:11
+    image: mariadb:10.11
     container_name: smf-db
     restart: unless-stopped
     environment:
