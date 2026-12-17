@@ -68,7 +68,7 @@ exec docker-php-entrypoint "$@"\n' > /usr/local/bin/custom-entrypoint.sh \
 WORKDIR /var/www/html
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost/ || exit 1
+    CMD curl -fsS http://localhost/ > /dev/null || exit 1
 
 EXPOSE 80
 
