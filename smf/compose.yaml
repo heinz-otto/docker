@@ -1,9 +1,12 @@
 services:
   web:
     build:
-      context: https://raw.githubusercontent.com/heinz-otto/docker/main/smf/Dockerfile
+    image: fhem_forum:${PHP_VERSION:-8.3}
+    build:
+      context: .
+# wget -O Dockerfile https://raw.githubusercontent.com/heinz-otto/docker/main/smf/Dockerfile
       args:
-        PHP_VERSION: "8.3"
+        PHP_VERSION: ${PHP_VERSION:-8.3}
     container_name: smf-web
     restart: unless-stopped
     ports:
